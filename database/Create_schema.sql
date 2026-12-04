@@ -34,6 +34,7 @@ CREATE TABLE Users (
 );
 
 
+/*Create table Specialities */
 
 CREATE TABLE Specialities (
     speciality_id    INT IDENTITY(1,1),
