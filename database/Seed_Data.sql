@@ -12,13 +12,13 @@ INSERT INTO dbo.Specialities (name, years_operating) VALUES
 
 /* ---- Users (ids 1-7) ---- */
 INSERT INTO dbo.Users (email, password_hash, full_name, role, is_active) VALUES
- (N'admin@testclinic.co.za',        N'REPLACE_WITH_BCRYPT_HASH', N'Thandi Mokoena',   N'Admin',        1),  -- 1
- (N'reception1@testclinic.co.za',   N'REPLACE_WITH_BCRYPT_HASH', N'Lerato Dlamini',   N'Receptionist', 1),  -- 2
- (N'reception2@testclinic.co.za',   N'REPLACE_WITH_BCRYPT_HASH', N'Pieter van Wyk',   N'Receptionist', 1),  -- 3
- (N'dr.naidoo@testclinic.co.za',    N'REPLACE_WITH_BCRYPT_HASH', N'Dr Priya Naidoo',  N'Doctor',       1),  -- 4
- (N'dr.khumalo@testclinic.co.za',   N'REPLACE_WITH_BCRYPT_HASH', N'Dr Sipho Khumalo', N'Doctor',       1),  -- 5
- (N'dr.botha@testclinic.co.za',     N'REPLACE_WITH_BCRYPT_HASH', N'Dr Annelie Botha', N'Doctor',       1),  -- 6
- (N'dr.mahlangu@testclinic.co.za',  N'REPLACE_WITH_BCRYPT_HASH', N'Dr Themba Mahlangu', N'Doctor',     1);  -- 7
+ (N'admin@testclinic.co.za',        N'BCRYPT_HASH', N'Thandi Mokoena',   N'Admin',        1),  -- user 1
+ (N'reception1@testclinic.co.za',   N'BCRYPT_HASH', N'Lerato Dlamini',   N'Receptionist', 1),  -- user 2
+ (N'reception2@testclinic.co.za',   N'BCRYPT_HASH', N'Pieter van Wyk',   N'Receptionist', 1),  -- user 3
+ (N'dr.naidoo@testclinic.co.za',    N'BCRYPT_HASH', N'Dr Priya Naidoo',  N'Doctor',       1),  -- user 4
+ (N'dr.khumalo@testclinic.co.za',   N'BCRYPT_HASH', N'Dr Sipho Khumalo', N'Doctor',       1),  -- user 5
+ (N'dr.botha@testclinic.co.za',     N'BCRYPT_HASH', N'Dr Annelie Botha', N'Doctor',       1),  -- user 6
+ (N'dr.mahlangu@testclinic.co.za',  N'BCRYPT_HASH', N'Dr Themba Mahlangu', N'Doctor',     1);  -- user 7
 
 /*  Doctors (ids 1-4)  */
 INSERT INTO dbo.Doctors (user_id, speciality_id, hspca_number, phone) VALUES
@@ -144,3 +144,6 @@ INSERT INTO dbo.Audit_Log (user_id, action, entity_type, entity_id, logged_at) V
  (6, N'UPDATE', N'Patient',      5,  '2026-11-19 09:28'),
  (2, N'UPDATE', N'Appointment',  13, '2026-12-08 10:20'),
  (1, N'CREATE', N'User',         7,  '2026-11-02 13:00');
+
+
+
