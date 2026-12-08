@@ -26,23 +26,25 @@ public class DoctorController {
         this.doctorService = doctorService;
     }
 
-    // List all doctors
+    // Lists all doctors
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("doctors", doctorService.findAll());
+        model.addAttribute("doctors",  doctorService.findAll());
         return "doctors";
     }
 
     // Doctor page with their weekly schedule
+    
     @GetMapping("/{id}")
     public String detail(@PathVariable Integer id, Model model) {
-        model.addAttribute("doctor", doctorService.getById(id));
+        model.addAttribute("doctor",  doctorService.getById(id));
         model.addAttribute("schedules", doctorService.getSchedules(id));
         model.addAttribute("newSchedule", new DoctorSchedule());
         return "doctor-detail";
     }
 
     // Add a schedule slot (e.g. Monday 08:00 - 16:00)
+    
     @PostMapping("/{id}/schedules")
     public String addSchedule(@PathVariable Integer id, @ModelAttribute DoctorSchedule schedule) {
         doctorService.addSchedule(id, schedule);
