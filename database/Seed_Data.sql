@@ -11,6 +11,7 @@ INSERT INTO dbo.Specialities (name, years_operating) VALUES
  (N'Cardiology',       15);
 
 /* ---- Users (ids 1-7) ---- */
+
 INSERT INTO dbo.Users (email, password_hash, full_name, role, is_active) VALUES
  (N'admin@testclinic.co.za',        N'BCRYPT_HASH', N'Thandi Mokoena',   N'Admin',        1),  -- user 1
  (N'reception1@testclinic.co.za',   N'BCRYPT_HASH', N'Lerato Dlamini',   N'Receptionist', 1),  -- user 2
