@@ -47,5 +47,32 @@ public class ConsultationController {
         
     }
     
+     // Save consultation
+    @PostMapping("/save")
     
+    public String save(@RequestParam Integer appointmentId,
+                       @ModelAttribute Consultation consultation,
+                       Principal principal) {
+        
+        Consultation saved = consultationService.create(appointmentId, consultation, principal.getName());
+        
+             return "redirect:/consultations/" +  saved.getConsultationId();
+    }
+
+    // Consultation details and its prescriptions
+    
+    @GetMapping("/{id}")
+    public String detail(@PathVariable Integer id, Model model, Principal principal) {
+        
+        model.addAttribute("consultation" , consultationService.getById(id, principal.getName()));
+        model.addAttribute("prescriptions", consultationService.getPrescriptions(id));
+        model.addAttribute("newPrescription", new Prescription());
+        
+              return "consultation-detail";
+        
+    }
+    
+
 }
+
+
