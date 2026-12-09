@@ -11,29 +11,5 @@ import org.springframework.stereotype.Service;
 
 public class AuditService {
 
-    private final AuditLogRepository auditLogRepository;
-    private final UserRepository userRepository;
-
-    public AuditService(AuditLogRepository auditLogRepository, UserRepository userRepository) {
-        this.auditLogRepository = auditLogRepository;
-        this.userRepository = userRepository;
-    }
-
-    // action: VIEW, CREATE, UPDATE
-    public void log(String userEmail, String action, String entityType, Integer entityId) {
-        userRepository.findByEmail(userEmail).ifPresent(user -> {
-            AuditLog entry = new AuditLog();
-            entry.setUser(user);
-            entry.setAction(action);
-            entry.setEntityType(entityType);
-            entry.setEntityId(entityId);
-            auditLogRepository.save(entry);
-        });
-    }
-
     
-    
-    public List<AuditLog> findAll() {
-        return auditLogRepository.findAllByOrderByLoggedAtDesc();
-    }
 }
