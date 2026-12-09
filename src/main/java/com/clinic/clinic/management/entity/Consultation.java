@@ -63,11 +63,11 @@ public class Consultation {
     }
 
     public Doctor getDoctor() {
-        return doctor;
+     return doctor;
     }
 
-    public void setDoctor(Doctor doctor) {
-        this.doctor = doctor;
+   public void setDoctor(Doctor doctor) {
+     this.doctor = doctor;
     }
 
     public String getSymptoms() {

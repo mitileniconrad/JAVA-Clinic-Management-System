@@ -11,8 +11,6 @@ import jakarta.persistence.*;
  * @author mhlul
  */
 
-
-
 @Entity
 @Table(name = "Appointments")
 public class Appointment {
@@ -21,10 +19,12 @@ public class Appointment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "appointment_id")
     private Integer appointmentId;
+    
 
     @ManyToOne
     @JoinColumn(name = "patient_id")
     private Patient patient;
+    
 
     @ManyToOne
     @JoinColumn(name = "doctor_id")
@@ -36,20 +36,24 @@ public class Appointment {
 
     @Column(name = "start_time")
     private LocalDateTime startTime;
+    
 
     @Column(name = "end_time")
     private LocalDateTime endTime;
+    
 
     @Column(name = "status")
     private String status;
 
     @Column(name = "reason")
     private String reason;
+    
 
     public Integer getAppointmentId() {
         return appointmentId;
     }
 
+    
     public void setAppointmentId(Integer appointmentId) {
         this.appointmentId = appointmentId;
     }
@@ -83,11 +87,12 @@ public class Appointment {
     }
 
     public void setStartTime(LocalDateTime startTime) {
-        this.startTime = startTime;
+    this.startTime = startTime;
     }
+    
 
     public LocalDateTime getEndTime() {
-        return endTime;
+     return endTime;
     }
 
     public void setEndTime(LocalDateTime endTime) {
@@ -97,6 +102,7 @@ public class Appointment {
     public String getStatus() {
         return status;
     }
+    
 
     public void setStatus(String status) {
         this.status = status;

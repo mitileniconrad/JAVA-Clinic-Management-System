@@ -73,7 +73,8 @@ public class AppointmentController {
             appointmentService.book(patientId, doctorId, startTime, durationMinutes, reason, principal.getName());
             redirect.addFlashAttribute("success", "Appointment booked.");
             return "redirect:/appointments";
-        } catch (DoubleBookingException | IllegalArgumentException e) 
+        } 
+        catch (DoubleBookingException | IllegalArgumentException e) 
             
         {
             redirect.addFlashAttribute("error", e.getMessage());
