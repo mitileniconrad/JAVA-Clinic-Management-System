@@ -29,17 +29,13 @@ public class AppointmentService {
     private final DoctorScheduleRepository scheduleRepository;
     private final UserRepository userRepository;
     private final AuditService auditService;
-    
 
-    public AppointmentService
-        
-        (AppointmentRepository appointmentRepository,
+    public AppointmentService(AppointmentRepository appointmentRepository,
                               PatientRepository patientRepository,
                               DoctorRepository doctorRepository,
                               DoctorScheduleRepository scheduleRepository,
                               UserRepository userRepository,
-                              AuditService auditService) 
-        {
+                              AuditService auditService) {
         this.appointmentRepository = appointmentRepository;
         this.patientRepository = patientRepository;
         this.doctorRepository = doctorRepository;
@@ -52,27 +48,27 @@ public class AppointmentService {
         return appointmentRepository.findAllByOrderByStartTimeDesc();
     }
 
-    
     public Appointment getById(Integer id) {
         return appointmentRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Appointment not found: " + id));
     }
     
-
     @Transactional
     public Appointment book(Integer patientId, Integer doctorId, LocalDateTime start,
                             int durationMinutes, String reason, String userEmail) {
         Patient patient = patientRepository.findById(patientId)
+                
                 .orElseThrow(() -> new IllegalArgumentException("Patient not found."));
         Doctor doctor = doctorRepository.findById(doctorId)
                 
                 .orElseThrow(() -> new IllegalArgumentException("Doctor not found."));
         User bookedBy = userRepository.findByEmail(userEmail)
                 
-                
                 .orElseThrow(() -> new IllegalArgumentException("User not found."));
 
-     LocalDateTime end = start.plusMinutes(durationMinutes);
+        
+        
+        LocalDateTime end = start.plusMinutes(durationMinutes);
 
         // 1. Must be inside the doctor's working hours for that weekday
         String day = start.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
@@ -113,5 +109,4 @@ public class AppointmentService {
         appointmentRepository.save(appointment);
         auditService.log(userEmail, "UPDATE", "Appointment", id);
     }
-    
 }
