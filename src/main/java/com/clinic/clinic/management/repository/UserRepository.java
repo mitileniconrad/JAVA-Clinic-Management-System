@@ -4,10 +4,17 @@
  */
 package com.clinic.clinic.management.repository;
 
+import com.clinic.clinic.management.entity.User;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
 /**
  *
  * @author mhlul
  */
-public interface UserRepository {
-    
+
+
+public interface UserRepository extends JpaRepository<User, Integer> {
+
+    Optional<User> findByEmail(String email);
 }
