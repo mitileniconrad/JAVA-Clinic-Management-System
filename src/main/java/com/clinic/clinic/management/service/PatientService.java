@@ -41,19 +41,19 @@ public class PatientService {
     }
 
     // Viewing a patient record is written to the audit log
-  public Patient getById(Integer id, String userEmail) {
+  public Patient getById(Integer id, String email) {
         Patient patient = patientRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Patient not found: " + id));
-        auditService.log(userEmail, "VIEW", "Patient", id);
+        auditService.log(email, "VIEW", "Patient", id);
         return patient;
         
     }
 
     @Transactional
-   public Patient save(Patient patient, String userEmail) {
+   public Patient save(Patient patient, String email) {
         boolean isNew = patient.getPatientId() == null;
         Patient saved = patientRepository.save(patient);
-        auditService.log(userEmail, isNew ? "CREATE" : "UPDATE", "Patient", saved.getPatientId());
+        auditService.log(email, isNew ? "CREATE" : "UPDATE", "Patient", saved.getPatientId());
         return saved;
     }
 }
