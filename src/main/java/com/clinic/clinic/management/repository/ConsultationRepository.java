@@ -4,10 +4,18 @@
  */
 package com.clinic.clinic.management.repository;
 
+import com.clinic.clinic.management.entity.Consultation;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
 /**
  *
  * @author mhlul
  */
-public interface ConsultationRepository {
-    
+
+
+
+
+public interface ConsultationRepository extends JpaRepository<Consultation, Integer> {
+
+    List<Consultation> findByAppointmentPatientPatientIdOrderByConsultationDateDesc(Integer patientId);
 }
