@@ -24,23 +24,17 @@ public class PatientController {
         this.patientService = patientService;
         this.consultationService = consultationService;
     }
-    
 
     // List and search patients
     @GetMapping
-    public String list
-        (@RequestParam(required = false) String search, Model model) 
-                
+    public String list(@RequestParam(required = false) String search, Model model) {
         model.addAttribute("patients", patientService.search(search));
         model.addAttribute("search", search);
         return "patients";
     }
 
-    
     // Empty registration form
-        
     @GetMapping("/new")
-    
     public String newForm(Model model) {
         model.addAttribute("patient", new Patient());
         return "patient-form";
@@ -51,14 +45,12 @@ public class PatientController {
     public String save(@ModelAttribute Patient patient, Principal principal) {
         patientService.save(patient, principal.getName());
         return "redirect:/patients";
-        
     }
 
     // Patient details and consultation history (logs a VIEW in the audit log)
-    
     @GetMapping("/{id}")
     public String detail(@PathVariable Integer id, Model model, Principal principal) {
-        model.addAttribute ("patient", patientService.getById(id, principal.getName()));
+        model.addAttribute("patient", patientService.getById(id, principal.getName()));
         model.addAttribute("history", consultationService.getHistoryForPatient(id));
         return "patient-detail";
     }
