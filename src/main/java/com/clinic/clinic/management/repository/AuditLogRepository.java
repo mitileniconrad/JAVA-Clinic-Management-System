@@ -8,6 +8,14 @@ package com.clinic.clinic.management.repository;
  *
  * @author mhlul
  */
-public interface AuditLogRepository {
+
+
+import com.clinic.clinic.management.entity.AuditLog;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface AuditLogRepository extends JpaRepository<AuditLog, Integer> {
+
     
+    List<AuditLog> findAllByOrderByLoggedAtDesc();
 }
